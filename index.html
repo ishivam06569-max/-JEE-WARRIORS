@@ -1,38 +1,72 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#080d1b">
-<title>JEE WARRIORS | Your PYQ Arena</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#07111f">
+<title>JEE WARRIORS</title>
 <style>
-:root{--bg:#080d1b;--panel:#101a2e;--panel2:#14223b;--line:#263957;--blue:#4da3ff;--cyan:#52e0e0;--text:#eef5ff;--muted:#9aacc7;--gold:#ffc85a}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 75% -10%,#1b3762 0,transparent 38%),var(--bg);color:var(--text);font-family:Inter,system-ui,Arial,sans-serif}
-a{color:inherit;text-decoration:none}.wrap{max-width:1160px;margin:auto;padding:0 22px}
-header{position:sticky;top:0;z-index:10;background:#080d1beF;backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
-.nav{height:72px;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{font-size:22px;font-weight:950;letter-spacing:1px}.brand span{color:var(--blue)}.links{display:flex;gap:22px;color:var(--muted);font-size:14px}.links a:hover{color:white}.navbtn,.btn{border:0;border-radius:11px;padding:12px 17px;background:linear-gradient(90deg,#2788f5,#36c7d4);color:#04101e;font-weight:900;cursor:pointer}
-.hero{padding:76px 0 58px;display:grid;grid-template-columns:1.1fr .9fr;gap:38px;align-items:center}.eyebrow{color:var(--cyan);font-size:12px;letter-spacing:2px;font-weight:900}.hero h1{font-size:clamp(42px,6vw,70px);line-height:.99;margin:16px 0}.hero h1 em{font-style:normal;color:var(--blue)}.hero p{color:var(--muted);line-height:1.7;max-width:570px}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:25px}.btn.secondary{background:#17243b;color:var(--text);border:1px solid var(--line)}.visual{background:linear-gradient(145deg,#172f51,#10182a);border:1px solid #31517a;border-radius:24px;padding:25px;box-shadow:0 25px 70px #0006}.versus{display:flex;justify-content:space-around;align-items:center;margin:28px 0}.avatar{width:78px;height:78px;border-radius:22px;display:grid;place-items:center;background:#203d66;font-size:35px;border:1px solid #4773a5}.vs{font-weight:1000;color:var(--gold);font-size:26px}.mini{display:flex;justify-content:space-between;border-top:1px solid #304765;padding-top:16px;color:var(--muted);font-size:13px}
-section{padding:36px 0}.heading{font-size:29px;margin:0 0 8px}.sub{color:var(--muted);margin:0 0 22px;line-height:1.6}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.card{background:linear-gradient(160deg,var(--panel),#0d1526);border:1px solid var(--line);border-radius:17px;padding:21px}.card .ico{font-size:28px}.card h3{margin:12px 0 7px}.card p{color:var(--muted);font-size:14px;line-height:1.6;margin:0}.subject{display:flex;align-items:center;justify-content:space-between;gap:12px}.tag{font-size:11px;color:#8eece4;background:#10303a;border:1px solid #285c68;padding:6px 9px;border-radius:99px;font-weight:800}
-.battle{background:linear-gradient(110deg,#12294a,#10233a);border:1px solid #31517a;border-radius:22px;padding:27px;display:grid;grid-template-columns:1fr auto;align-items:center;gap:20px}.battle h2{margin:0 0 8px}.battle p{color:var(--muted);margin:0;line-height:1.6}.leader{width:100%;border-collapse:collapse}.leader th,.leader td{padding:14px 12px;text-align:left;border-bottom:1px solid var(--line)}.leader th{font-size:11px;color:var(--muted)}
-footer{border-top:1px solid var(--line);padding:28px 0 38px;color:var(--muted);font-size:13px;line-height:1.7}.notice{font-size:12px;color:#91a5c2;background:#101a2e;border:1px solid var(--line);padding:14px;border-radius:12px;margin-top:22px}
-@media(max-width:760px){.wrap{padding:0 16px}.links{display:none}.hero{grid-template-columns:1fr;padding:48px 0 30px;gap:25px}.cards{grid-template-columns:1fr}.battle{grid-template-columns:1fr}.heading{font-size:25px}.nav{height:64px}}
+:root{--bg:#07111f;--panel:#101d31;--panel2:#142641;--line:#243751;--blue:#3c9cff;--cyan:#22d3c5;--text:#f4f7ff;--muted:#a8b7ca}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 75% 10%,#102c50 0,transparent 34%),var(--bg);color:var(--text);font-family:Arial,Helvetica,sans-serif}
+header{position:sticky;top:0;z-index:5;background:#081321ed;border-bottom:1px solid var(--line);padding:14px 4%;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{font-weight:900;letter-spacing:1px;font-size:18px}.brand span{color:var(--blue)}nav{display:flex;gap:18px;align-items:center}nav a{color:var(--muted);text-decoration:none;font-size:13px}
+button,.btn{border:0;border-radius:10px;padding:12px 16px;color:#04111e;background:linear-gradient(110deg,var(--blue),var(--cyan));font-weight:700;cursor:pointer;text-decoration:none}
+.secondary{background:#1b2b43;color:var(--text);border:1px solid var(--line)}
+main{max-width:1120px;margin:auto;padding:28px 18px 60px}.hero{display:grid;grid-template-columns:1.2fr .8fr;gap:26px;align-items:center;padding:50px 0 62px}
+.eyebrow{color:var(--cyan);letter-spacing:2px;font-size:12px;font-weight:700}.hero h1{font-size:clamp(38px,7vw,68px);line-height:.98;margin:14px 0}.hero h1 span{color:#63aaff}.hero p{color:var(--muted);line-height:1.7;max-width:570px}
+.arena,.card,.battle{background:linear-gradient(145deg,#142641,#0e1b2e);border:1px solid var(--line);border-radius:18px;padding:22px}.arena{text-align:center}.versus{display:flex;justify-content:space-around;align-items:center;margin:22px 0}.avatar{background:#203a5b;border:1px solid #426287;border-radius:16px;padding:18px;font-size:30px}.versus small{display:block;color:var(--muted);margin-top:8px}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}.section{margin:28px 0 44px}.section h2{font-size:25px;margin-bottom:8px}.sub{color:var(--muted);font-size:14px;margin-bottom:18px}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.card h3{margin:10px 0}.card p{color:var(--muted);font-size:13px;line-height:1.6}.icon{font-size:24px}
+.battle{display:flex;justify-content:space-between;align-items:center;gap:18px;background:linear-gradient(110deg,#152c4a,#12394c)}
+table{width:100%;border-collapse:collapse;background:#101d31;border:1px solid var(--line);border-radius:14px;overflow:hidden}td,th{text-align:left;padding:14px;border-bottom:1px solid var(--line);font-size:13px}th{color:var(--muted)}
+footer{border-top:1px solid var(--line);padding:22px 18px;text-align:center;color:var(--muted);font-size:12px}
+.modal{display:none;position:fixed;inset:0;background:#020711dc;z-index:10;align-items:center;justify-content:center;padding:16px}.modal.open{display:flex}.dialog{width:min(440px,100%);background:#101d31;border:1px solid #34506e;border-radius:18px;padding:22px;position:relative}.close{position:absolute;right:14px;top:12px;background:#20314a;color:white;padding:7px 11px}.tabs{display:flex;gap:8px;margin:18px 0}.tabs button{flex:1}.tabs .inactive{background:#20314a;color:var(--muted)}label{display:block;font-size:13px;color:var(--muted);margin:12px 0 6px}input{width:100%;padding:13px;border-radius:9px;border:1px solid #38516e;background:#091525;color:white;font-size:15px}.full{width:100%;margin-top:18px}.notice{font-size:12px;color:#f6ce7a;line-height:1.5;margin-top:14px}.status{color:var(--cyan);font-size:13px;min-height:18px}
+@media(max-width:720px){nav{gap:10px}nav a{font-size:11px}.hero{grid-template-columns:1fr;padding:34px 0}.grid{grid-template-columns:1fr}.battle{display:block}.battle button{margin-top:12px}header{padding:12px 14px}.brand{font-size:15px}}
 </style>
 </head>
 <body>
-<header><div class="wrap nav"><a class="brand" href="#home">⚡ JEE <span>WARRIORS</span></a><nav class="links"><a href="#home">Home</a><a href="#practice">Practice</a><a href="#pyq">PYQ Library</a><a href="#battle">Battle</a><a href="#leaderboard">Leaderboard</a></nav><a class="navbtn" href="#practice">Start Practice</a></div></header>
-<main class="wrap">
-<section class="hero" id="home"><div><div class="eyebrow">LEARN · COMPETE · CONQUER</div><h1>PREPARE SMART.<br><em>BATTLE HARD.</em></h1><p>Your JEE preparation arena. Practice Physics, Chemistry and Mathematics, revise exam-style questions, and track your progress — one question at a time.</p><div class="actions"><a class="btn" href="#practice">Start Practising →</a><a class="btn secondary" href="#battle">Explore 1 vs 1</a></div></div>
-<div class="visual"><div class="eyebrow">THE PYQ ARENA</div><div class="versus"><div style="text-align:center"><div class="avatar">🧑‍🚀</div><b>YOU</b></div><div class="vs">VS</div><div style="text-align:center"><div class="avatar">⚔️</div><b>RIVAL</b></div></div><div class="mini"><span>⚡ Free battles</span><span>🏆 XP rewards</span><span>📚 PCM</span></div></div></section>
-<section id="practice"><h2 class="heading">Choose your subject</h2><p class="sub">Build your concepts with focused subject-wise practice.</p><div class="cards">
-<a class="card" href="#pyq"><div class="ico">⚡</div><div class="subject"><h3>Physics</h3><span class="tag">PRACTICE</span></div><p>Mechanics, electricity, optics and more.</p></a>
-<a class="card" href="#pyq"><div class="ico">🧪</div><div class="subject"><h3>Chemistry</h3><span class="tag">PRACTICE</span></div><p>Physical, organic and inorganic chemistry.</p></a>
-<a class="card" href="#pyq"><div class="ico">📐</div><div class="subject"><h3>Mathematics</h3><span class="tag">PRACTICE</span></div><p>Algebra, calculus, coordinate geometry and more.</p></a>
+<header>
+  <div class="brand">⚡ JEE <span>WARRIORS</span></div>
+  <nav><a href="#home">Home</a><a href="#practice">Practice</a><a href="#pyq">PYQ Library</a><a href="#battle">Battle</a><a href="#leaderboard">Leaderboard</a></nav>
+  <button onclick="openAuth('login')">Login</button>
+</header>
+<main>
+<section class="hero" id="home">
+  <div><div class="eyebrow">LEARN · COMPETE · CONQUER</div><h1>PREPARE<br>SMART.<br><span>BATTLE</span><br>HARD.</h1>
+  <p>Your JEE preparation arena. Practice Physics, Chemistry and Mathematics, revise exam-style questions, and track your progress — one question at a time.</p>
+  <div class="actions"><button onclick="document.querySelector('#practice').scrollIntoView({behavior:'smooth'})">Start Practising →</button><button class="secondary" onclick="openAuth('signup')">Create Player Profile</button></div></div>
+  <div class="arena"><div class="eyebrow">THE PYQ ARENA</div><div class="versus"><div><div class="avatar">🧑‍🎓</div><small>YOU</small></div><strong style="color:#f5c76b">VS</strong><div><div class="avatar">⚔️</div><small>RIVAL</small></div></div><p>⚡ Free battles　 🏆 XP rewards　 📚 PCM</p></div>
+</section>
+<section class="section" id="practice"><h2>Choose your subject</h2><div class="sub">Build your concepts with focused subject-wise practice.</div><div class="grid">
+<div class="card"><div class="icon">⚡</div><h3>Physics</h3><p>Mechanics, electricity, optics and more.</p><button class="secondary" onclick="alert('Practice section is coming in the next development phase.')">Practice</button></div>
+<div class="card"><div class="icon">🧪</div><h3>Chemistry</h3><p>Physical, organic and inorganic chemistry.</p><button class="secondary" onclick="alert('Practice section is coming in the next development phase.')">Practice</button></div>
+<div class="card"><div class="icon">📐</div><h3>Mathematics</h3><p>Algebra, calculus, coordinate geometry and more.</p><button class="secondary" onclick="alert('Practice section is coming in the next development phase.')">Practice</button></div>
 </div></section>
-<section id="pyq"><h2 class="heading">PYQ Library</h2><p class="sub">A clear place to find questions by subject, chapter and exam year.</p><div class="cards">
-<div class="card"><div class="ico">📅</div><h3>Year-wise questions</h3><p>Organise JEE Main and Advanced practice by exam year.</p></div>
-<div class="card"><div class="ico">📖</div><h3>Chapter-wise questions</h3><p>Focus on one chapter and strengthen it step by step.</p></div>
-<div class="card"><div class="ico">🧠</div><h3>Solutions & explanations</h3><p>Review the correct method and learn from every attempt.</p></div>
-</div><div class="notice">PYQ content note: verified official previous-year questions and solutions will be added in the next content phase. This preview does not yet contain a complete official question bank.</div></section>
-<section id="battle"><div class="battle"><div><div class="eyebrow">COMING IN THE NEXT PHASE</div><h2>⚔️ 1 vs 1 BATTLE ARENA</h2><p>Challenge another JEE aspirant, answer the same questions, and earn XP for correct answers. Free entry — fair competition.</p></div><a class="btn" href="#leaderboard">View rankings</a></div></section>
-<section id="leaderboard"><h2 class="heading">🏆 Leaderboard preview</h2><p class="sub">Example rankings — live player scores will appear after accounts and multiplayer are connected.</p><div class="card"><table class="leader"><thead><tr><th>RANK</th><th>PLAYER</th><th>XP</th></tr></thead><tbody><tr><td>01</td><td>JEE_RANGER</td><td>1,250</td></tr><tr><td>02</td><td>QuantumAce</td><td>980</td></tr><tr><td>03</td><td>MathNinja</td><td>760</td></tr></tbody></table></div></section>
-</main><footer><div class="wrap"><b>⚡ JEE WARRIORS</b><br>Made for focused JEE preparation.<br><span>This is an early website prototype. Login, real-time multiplayer, verified PYQ database, saved XP and live leaderboard are not connected yet. No account or password is collected on this page.</span></div></footer>
+<section class="section" id="pyq"><h2>📚 PYQ Library</h2><div class="sub">A clear place to find questions by subject, chapter and exam year.</div><div class="grid">
+<div class="card"><div class="icon">📅</div><h3>Year-wise questions</h3><p>Organise JEE Main and Advanced practice by exam year.</p></div>
+<div class="card"><div class="icon">📖</div><h3>Chapter-wise questions</h3><p>Focus on one chapter and strengthen it step by step.</p></div>
+<div class="card"><div class="icon">🧠</div><h3>Solutions & explanations</h3><p>Review the correct method and learn from every attempt.</p></div>
+</div><p class="notice">PYQ content note: verified official previous-year questions and solutions will be added in a future phase. This prototype does not yet contain a complete official question bank.</p></section>
+<section class="section" id="battle"><div class="battle"><div><div class="eyebrow">COMING IN THE NEXT PHASE</div><h2>⚔️ 1 vs 1 BATTLE ARENA</h2><p class="sub">Challenge another JEE aspirant, answer the same questions, and earn XP for correct answers. Free entry — fair competition.</p></div><button onclick="openAuth('signup')">Create Profile</button></div></section>
+<section class="section" id="leaderboard"><h2>🏆 Leaderboard preview</h2><div class="sub">Example rankings — live player scores will appear after accounts and multiplayer are connected.</div><table><thead><tr><th>RANK</th><th>PLAYER</th><th>XP</th></tr></thead><tbody><tr><td>01</td><td>JEE_RANGER</td><td>1,250</td></tr><tr><td>02</td><td>QuantumAce</td><td>980</td></tr><tr><td>03</td><td>MathNinja</td><td>760</td></tr></tbody></table></section>
+</main>
+<footer>© 2026 JEE WARRIORS · Learn smart. Compete fair. Conquer together.</footer>
+<div class="modal" id="authModal" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+ <div class="dialog"><button class="close" onclick="closeAuth()">✕</button><div class="brand">⚡ JEE <span>WARRIORS</span></div><h2 id="authTitle">Player access</h2>
+ <div class="tabs"><button id="loginTab" onclick="setMode('login')">Login</button><button id="signupTab" class="inactive" onclick="setMode('signup')">Sign up</button></div>
+ <form id="authForm" onsubmit="event.preventDefault();document.getElementById('authStatus').textContent='This is a design preview only. Secure account login will work after the backend is connected.';">
+ <div id="usernameWrap" style="display:none"><label for="username">Player username</label><input id="username" autocomplete="username" placeholder="Choose a username"></div>
+ <label for="email">Email</label><input id="email" type="email" autocomplete="email" placeholder="you@example.com" required>
+ <label for="password">Password</label><input id="password" type="password" autocomplete="current-password" placeholder="Enter password" required>
+ <button class="full" type="submit" id="submitAuth">Login</button></form>
+ <p class="status" id="authStatus" aria-live="polite"></p>
+ <p class="notice">Demo screen only: do not enter a real password here. This preview does not create accounts or save passwords. Secure authentication and player profiles need a backend connection.</p>
+ </div>
+</div>
+<script>
+let authMode='login';
+function openAuth(mode){document.getElementById('authModal').classList.add('open');setMode(mode)}
+function closeAuth(){document.getElementById('authModal').classList.remove('open')}
+function setMode(mode){authMode=mode;const signup=mode==='signup';document.getElementById('authTitle').textContent=signup?'Create your player profile':'Welcome back, Warrior';document.getElementById('usernameWrap').style.display=signup?'block':'none';document.getElementById('username').required=signup;document.getElementById('submitAuth').textContent=signup?'Create account':'Login';document.getElementById('loginTab').classList.toggle('inactive',signup);document.getElementById('signupTab').classList.toggle('inactive',!signup);document.getElementById('authStatus').textContent=''}
+document.getElementById('authModal').addEventListener('click',e=>{if(e.target.id==='authModal')closeAuth()});
+</script>
 </body></html>
