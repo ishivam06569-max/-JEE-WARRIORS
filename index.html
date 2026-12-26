@@ -11,7 +11,7 @@
 .wrap{width:min(1100px,92%);margin:auto}.top{display:flex;justify-content:space-between;align-items:center;padding:18px 0;gap:12px;border-bottom:1px solid #1d3049}
 .brand{font-weight:900;letter-spacing:1px;font-size:21px}.brand span{color:var(--cyan)}nav{display:flex;align-items:center;gap:17px;flex-wrap:wrap}nav a{color:var(--muted);text-decoration:none;font-size:14px}
 .btn{border:0;border-radius:10px;padding:11px 16px;background:linear-gradient(135deg,var(--blue),var(--cyan));color:#04111e;font-weight:800;cursor:pointer}
-.btn.secondary{background:#1b304c;color:var(--text);border:1px solid var(--line)}.hero{padding:65px 0 42px;display:grid;grid-template-columns:1.3fr .7fr;gap:25px;align-items:center}
+.btn.secondary{background:#1b304c;color:var(--text);border:1px solid var(--line)}.btn:disabled{opacity:.6;cursor:wait}.hero{padding:65px 0 42px;display:grid;grid-template-columns:1.3fr .7fr;gap:25px;align-items:center}
 .tag{display:inline-block;color:var(--cyan);border:1px solid #286b70;border-radius:30px;padding:5px 11px;font-size:12px;font-weight:700}
 h1{font-size:clamp(38px,7vw,66px);line-height:1.02;margin:16px 0}h1 span{color:var(--cyan)}.lead{color:var(--muted);max-width:590px;font-size:17px}
 .hero-card,.card,.panel{background:linear-gradient(145deg,var(--panel),#0c192a);border:1px solid var(--line);border-radius:18px;padding:22px}
@@ -19,7 +19,7 @@ h1{font-size:clamp(38px,7vw,66px);line-height:1.02;margin:16px 0}h1 span{color:v
 section{padding:28px 0 38px}.section-title{font-size:27px;margin:0 0 7px}.sub{color:var(--muted);margin:0 0 20px}
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.card h3{margin:0 0 8px}.card p{color:var(--muted);font-size:14px}.emoji{font-size:30px;margin-bottom:8px}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.feature{display:grid;grid-template-columns:1fr 1fr;gap:15px}
-.stat{font-size:28px;font-weight:900;color:var(--cyan)}.small{font-size:12px;color:var(--muted)}
+.stat{font-size:28px;font-weight:900;color:var(--cyan);overflow-wrap:anywhere}.small{font-size:12px;color:var(--muted)}
 footer{border-top:1px solid #1d3049;color:var(--muted);padding:25px 0;margin-top:20px;font-size:13px}
 .modal{display:none;position:fixed;inset:0;background:#020812d9;z-index:10;align-items:center;justify-content:center;padding:16px}.modal.show{display:flex}
 .dialog{width:min(420px,100%);background:#101d31;border:1px solid #34506f;border-radius:18px;padding:23px;position:relative;max-height:92vh;overflow:auto}
@@ -27,19 +27,19 @@ footer{border-top:1px solid #1d3049;color:var(--muted);padding:25px 0;margin-top
 .tabs{display:flex;background:#091525;border-radius:10px;padding:4px;margin:18px 0}.tabs button{flex:1;border:0;border-radius:8px;padding:10px;background:transparent;color:var(--muted);font-weight:700;cursor:pointer}.tabs button.active{background:#234466;color:white}
 label{display:block;font-size:13px;color:#c9d8eb;margin:12px 0 5px}input{width:100%;padding:12px;border:1px solid #304763;background:#081525;color:white;border-radius:9px;font-size:15px;outline:none}input:focus{border-color:var(--cyan)}
 .full{width:100%;margin-top:17px}.status{min-height:22px;font-size:13px;color:var(--gold);margin:10px 0 0;overflow-wrap:anywhere}.userline{color:var(--cyan);font-size:13px}
-@media(max-width:700px){.hero{grid-template-columns:1fr;padding-top:42px}.grid{grid-template-columns:1fr}.feature{grid-template-columns:1fr}.top{align-items:flex-start;flex-direction:column}nav{gap:12px}}
+.profile-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.profile-stat{background:#0b192b;border:1px solid var(--line);border-radius:13px;padding:15px}.profile-stat .stat{font-size:23px}
+@media(max-width:700px){.hero{grid-template-columns:1fr;padding-top:42px}.grid{grid-template-columns:1fr}.feature{grid-template-columns:1fr}.top{align-items:flex-start;flex-direction:column}nav{gap:12px}.profile-grid{grid-template-columns:repeat(2,1fr)}}
 </style>
 </head>
 <body>
 <header class="wrap top">
   <div class="brand">⚔️ JEE <span>WARRIORS</span></div>
   <nav>
-    <a href="#subjects">Subjects</a><a href="#battle">Battle</a><a href="#pyq">PYQ Library</a>
+    <a href="#subjects">Subjects</a><a href="#battle">Battle</a><a href="#pyq">PYQ Library</a><a href="#profile">My Profile</a>
     <button class="btn" id="authOpenBtn">Login / Sign up</button>
     <button class="btn secondary" id="logoutBtn" style="display:none">Logout</button>
   </nav>
 </header>
-
 <main class="wrap">
   <div class="hero">
     <div>
@@ -53,16 +53,10 @@ label{display:block;font-size:13px;color:#c9d8eb;margin:12px 0 5px}input{width:1
       <p class="userline" id="welcomeLine" aria-live="polite"></p>
     </div>
     <div class="hero-card">
-      <div class="shield">🛡️</div>
-      <h2>WARRIOR MODE</h2>
-      <p>Learn smart. Practice daily. Improve your rank.</p>
-      <div class="row" style="justify-content:center">
-        <div><div class="stat">PCM</div><div class="small">Three subjects</div></div>
-        <div><div class="stat">1v1</div><div class="small">Battle mode</div></div>
-      </div>
+      <div class="shield">🛡️</div><h2>WARRIOR MODE</h2><p>Learn smart. Practice daily. Improve your rank.</p>
+      <div class="row" style="justify-content:center"><div><div class="stat">PCM</div><div class="small">Three subjects</div></div><div><div class="stat">1v1</div><div class="small">Battle mode</div></div></div>
     </div>
   </div>
-
   <section id="subjects">
     <h2 class="section-title">Choose Your Arena</h2><p class="sub">Build your command over all three JEE subjects.</p>
     <div class="grid">
@@ -71,7 +65,6 @@ label{display:block;font-size:13px;color:#c9d8eb;margin:12px 0 5px}input{width:1
       <article class="card"><div class="emoji">📐</div><h3>Mathematics</h3><p>Sharpen accuracy and build problem-solving speed.</p><span class="small">Algebra • Calculus • Coordinate Geometry</span></article>
     </div>
   </section>
-
   <section id="battle">
     <h2 class="section-title">Battle Arena</h2><p class="sub">A competitive practice mode is planned for a future update.</p>
     <div class="feature">
@@ -79,55 +72,44 @@ label{display:block;font-size:13px;color:#c9d8eb;margin:12px 0 5px}input{width:1
       <div class="card"><div class="emoji">🏆</div><h3>Free Battles & XP</h3><p>Future updates will add practice battles, XP rewards, ranks and a leaderboard.</p><span class="tag">COMING SOON</span></div>
     </div>
   </section>
-
   <section id="pyq">
     <h2 class="section-title">PYQ Library</h2><p class="sub">A dedicated place for JEE Main and Advanced previous-year questions.</p>
     <div class="panel"><div class="row"><div style="font-size:32px">📚</div><div style="flex:1"><h3 style="margin:0">Question Library</h3><p class="small" style="margin:4px 0 0">Chapter-wise PYQ practice will be added in the next development phase.</p></div><span class="tag">IN DEVELOPMENT</span></div></div>
   </section>
-
-  <section>
-    <h2 class="section-title">Warrior Progress</h2><p class="sub">Your profile and progress features will be introduced step by step.</p>
-    <div class="grid">
-      <div class="card"><div class="stat">0 XP</div><h3>Experience</h3><p>XP tracking is not active yet.</p></div>
-      <div class="card"><div class="stat">Rookie</div><h3>Warrior Rank</h3><p>Ranks will be connected to practice activity later.</p></div>
-      <div class="card"><div class="stat">—</div><h3>Leaderboard</h3><p>Live leaderboard is not active yet.</p></div>
+  <section id="profile">
+    <h2 class="section-title">Warrior Profile</h2><p class="sub">Your account progress is saved privately in your player profile.</p>
+    <div class="panel">
+      <div class="row" style="justify-content:space-between;margin-bottom:14px"><div><h3 id="profileName" style="margin:0">Guest Warrior</h3><p class="small" id="profileEmail" style="margin:3px 0 0">Log in to view your profile.</p></div><span class="tag" id="profileBadge">GUEST</span></div>
+      <div class="profile-grid">
+        <div class="profile-stat"><div class="stat" id="profileXp">0</div><div class="small">XP Points</div></div>
+        <div class="profile-stat"><div class="stat" id="profileRank">Beginner</div><div class="small">Rank</div></div>
+        <div class="profile-stat"><div class="stat" id="profileWins">0</div><div class="small">Wins</div></div>
+        <div class="profile-stat"><div class="stat" id="profileLosses">0</div><div class="small">Losses</div></div>
+      </div>
+      <p class="status" id="profileStatus" aria-live="polite"></p>
     </div>
   </section>
 </main>
-
 <footer><div class="wrap">© 2026 JEE WARRIORS • Made for learners. Keep practising.</div></footer>
-
 <div class="modal" id="authModal" role="dialog" aria-modal="true" aria-labelledby="authTitle">
   <div class="dialog">
     <button class="close" id="closeModalBtn" aria-label="Close">×</button>
-    <h2 id="authTitle" style="margin:0">Welcome, Warrior!</h2>
-    <p class="small">Create an account or log in to your JEE WARRIORS account.</p>
-    <div class="tabs">
-      <button type="button" id="loginTab" class="active">Login</button>
-      <button type="button" id="signupTab">Sign up</button>
-    </div>
+    <h2 id="authTitle" style="margin:0">Welcome, Warrior!</h2><p class="small">Create an account or log in to your JEE WARRIORS account.</p>
+    <div class="tabs"><button type="button" id="loginTab" class="active">Login</button><button type="button" id="signupTab">Sign up</button></div>
     <form id="authForm">
-      <div id="usernameWrap" style="display:none">
-        <label for="username">Warrior username</label>
-        <input id="username" type="text" maxlength="24" autocomplete="nickname" placeholder="Choose a username">
-      </div>
-      <label for="email">Email</label>
-      <input id="email" type="email" autocomplete="email" required placeholder="you@example.com">
-      <label for="password">Password</label>
-      <input id="password" type="password" minlength="6" autocomplete="current-password" required placeholder="At least 6 characters">
+      <div id="usernameWrap" style="display:none"><label for="username">Warrior username</label><input id="username" type="text" maxlength="24" autocomplete="nickname" placeholder="Choose a username"></div>
+      <label for="email">Email</label><input id="email" type="email" autocomplete="email" required placeholder="you@example.com">
+      <label for="password">Password</label><input id="password" type="password" minlength="6" autocomplete="current-password" required placeholder="At least 6 characters">
       <button class="btn full" id="submitAuth" type="submit">Login</button>
     </form>
     <p class="status" id="authStatus" aria-live="polite"></p>
-    <p class="small">Use your own account details only. Never share your password or verification codes with anyone.</p>
+    <p class="small">Never share your password or verification codes with anyone.</p>
   </div>
 </div>
-
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/12.7.0/firebase-app.js";
-import {
-  getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword,
-  updateProfile, onAuthStateChanged, signOut
-} from "https://www.gstatic.com/firebasejs/12.7.0/firebase-auth.js";
+import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, updateProfile, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/12.7.0/firebase-auth.js";
+import { getFirestore, doc, getDoc, setDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/12.7.0/firebase-firestore.js";
 
 const firebaseConfig = {
   apiKey: "AIzaSyALMzhNkczwSWaye4gBJSyaBVrCTCeLt8k",
@@ -138,107 +120,115 @@ const firebaseConfig = {
   appId: "1:380764389833:web:b21e627c96d54ae4582818",
   measurementId: "G-P7FW0DCLN9"
 };
-
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
+const db = getFirestore(app);
 
-const modal = document.getElementById("authModal");
-const form = document.getElementById("authForm");
-const status = document.getElementById("authStatus");
-const usernameWrap = document.getElementById("usernameWrap");
-const usernameInput = document.getElementById("username");
-const emailInput = document.getElementById("email");
-const passwordInput = document.getElementById("password");
-const submitButton = document.getElementById("submitAuth");
-const loginTab = document.getElementById("loginTab");
-const signupTab = document.getElementById("signupTab");
-const authOpenBtn = document.getElementById("authOpenBtn");
-const logoutBtn = document.getElementById("logoutBtn");
-const welcomeLine = document.getElementById("welcomeLine");
+const $ = id => document.getElementById(id);
+const modal = $("authModal"), form = $("authForm"), status = $("authStatus");
+const usernameWrap = $("usernameWrap"), usernameInput = $("username");
+const emailInput = $("email"), passwordInput = $("password"), submitButton = $("submitAuth");
+const loginTab = $("loginTab"), signupTab = $("signupTab");
+const authOpenBtn = $("authOpenBtn"), logoutBtn = $("logoutBtn");
 let authMode = "login";
 
-function openAuth(mode = "login") {
-  setMode(mode);
-  status.textContent = "";
-  modal.classList.add("show");
+function openAuth(mode="login"){setMode(mode);status.textContent="";modal.classList.add("show");}
+function closeAuth(){modal.classList.remove("show");}
+function setMode(mode){
+  authMode=mode;const signup=mode==="signup";
+  usernameWrap.style.display=signup?"block":"none";usernameInput.required=signup;
+  passwordInput.autocomplete=signup?"new-password":"current-password";
+  submitButton.textContent=signup?"Create account":"Login";
+  loginTab.classList.toggle("active",!signup);signupTab.classList.toggle("active",signup);status.textContent="";
 }
-function closeAuth() {
-  modal.classList.remove("show");
-}
-function setMode(mode) {
-  authMode = mode;
-  const isSignup = mode === "signup";
-  usernameWrap.style.display = isSignup ? "block" : "none";
-  usernameInput.required = isSignup;
-  passwordInput.autocomplete = isSignup ? "new-password" : "current-password";
-  submitButton.textContent = isSignup ? "Create account" : "Login";
-  loginTab.classList.toggle("active", !isSignup);
-  signupTab.classList.toggle("active", isSignup);
-  status.textContent = "";
-}
-authOpenBtn.addEventListener("click", () => openAuth("login"));
-document.getElementById("heroJoinBtn").addEventListener("click", () => openAuth("signup"));
-document.getElementById("closeModalBtn").addEventListener("click", closeAuth);
-loginTab.addEventListener("click", () => setMode("login"));
-signupTab.addEventListener("click", () => setMode("signup"));
-modal.addEventListener("click", event => { if (event.target === modal) closeAuth(); });
+$("authOpenBtn").addEventListener("click",()=>openAuth("login"));
+$("heroJoinBtn").addEventListener("click",()=>openAuth("signup"));
+$("closeModalBtn").addEventListener("click",closeAuth);
+loginTab.addEventListener("click",()=>setMode("login"));
+signupTab.addEventListener("click",()=>setMode("signup"));
+modal.addEventListener("click",e=>{if(e.target===modal)closeAuth();});
 
-form.addEventListener("submit", async event => {
-  event.preventDefault();
-  status.textContent = "";
-  submitButton.disabled = true;
-  submitButton.textContent = "Please wait...";
-  try {
-    const email = emailInput.value.trim();
-    const password = passwordInput.value;
-    if (authMode === "signup") {
-      const username = usernameInput.value.trim();
-      if (username.length < 3) throw new Error("Username must be at least 3 characters.");
-      const credential = await createUserWithEmailAndPassword(auth, email, password);
-      await updateProfile(credential.user, { displayName: username });
-      status.textContent = "Account created successfully!";
-      closeAuth();
-    } else {
-      await signInWithEmailAndPassword(auth, email, password);
-      status.textContent = "Login successful!";
-      closeAuth();
+function showGuest(){
+  $("profileName").textContent="Guest Warrior";$("profileEmail").textContent="Log in to view your profile.";
+  $("profileBadge").textContent="GUEST";$("profileXp").textContent="0";
+  $("profileRank").textContent="Beginner";$("profileWins").textContent="0";$("profileLosses").textContent="0";
+}
+async function loadOrCreateProfile(user){
+  const ref=doc(db,"players",user.uid);
+  const snap=await getDoc(ref);
+  if(!snap.exists()){
+    const username=user.displayName || (user.email ? user.email.split("@")[0] : "Warrior");
+    await setDoc(ref,{
+      username, email:user.email || "", xp:0, wins:0, losses:0,
+      rank:"Beginner", createdAt:serverTimestamp()
+    });
+    return {username,email:user.email||"",xp:0,wins:0,losses:0,rank:"Beginner"};
+  }
+  return snap.data();
+}
+function renderProfile(data,user){
+  $("profileName").textContent=data.username || user.displayName || "Warrior";
+  $("profileEmail").textContent=user.email || "";
+  $("profileBadge").textContent="PLAYER";
+  $("profileXp").textContent=String(data.xp ?? 0);
+  $("profileRank").textContent=data.rank || "Beginner";
+  $("profileWins").textContent=String(data.wins ?? 0);
+  $("profileLosses").textContent=String(data.losses ?? 0);
+}
+form.addEventListener("submit",async event=>{
+  event.preventDefault();status.textContent="";submitButton.disabled=true;
+  submitButton.textContent="Please wait...";
+  try{
+    const email=emailInput.value.trim(),password=passwordInput.value;
+    if(authMode==="signup"){
+      const username=usernameInput.value.trim();
+      if(username.length<3)throw new Error("Username must be at least 3 characters.");
+      const credential=await createUserWithEmailAndPassword(auth,email,password);
+      await updateProfile(credential.user,{displayName:username});
+      await loadOrCreateProfile({...credential.user,displayName:username});
+      $("profileStatus").textContent="Your player profile was created and saved.";
+    }else{
+      const credential=await signInWithEmailAndPassword(auth,email,password);
+      await loadOrCreateProfile(credential.user);
+      $("profileStatus").textContent="Your player profile is loaded.";
     }
-    form.reset();
-  } catch (error) {
-    const messages = {
-      "auth/email-already-in-use": "This email already has an account. Please log in.",
-      "auth/invalid-email": "Please enter a valid email address.",
-      "auth/weak-password": "Password must be at least 6 characters.",
-      "auth/invalid-credential": "Email or password is incorrect.",
-      "auth/network-request-failed": "Network error. Check your internet and try again.",
-      "auth/too-many-requests": "Too many attempts. Please try again later.",
-      "auth/operation-not-allowed": "Email/Password sign-in is not enabled in Firebase Authentication."
+    form.reset();closeAuth();
+  }catch(error){
+    const messages={
+      "auth/email-already-in-use":"This email already has an account. Please log in.",
+      "auth/invalid-email":"Please enter a valid email address.",
+      "auth/weak-password":"Password must be at least 6 characters.",
+      "auth/invalid-credential":"Email or password is incorrect.",
+      "auth/network-request-failed":"Network error. Check your internet and try again.",
+      "auth/too-many-requests":"Too many attempts. Please try again later.",
+      "auth/operation-not-allowed":"Email/Password sign-in is not enabled in Firebase Authentication.",
+      "permission-denied":"Firestore permission denied. Check that the latest Firestore Rules are published."
     };
-    status.textContent = messages[error.code] || error.message || "Something went wrong. Please try again.";
-  } finally {
-    submitButton.disabled = false;
-    submitButton.textContent = authMode === "signup" ? "Create account" : "Login";
+    status.textContent=messages[error.code]||error.message||"Something went wrong. Please try again.";
+    $("profileStatus").textContent=status.textContent;
+  }finally{
+    submitButton.disabled=false;submitButton.textContent=authMode==="signup"?"Create account":"Login";
   }
 });
-
-logoutBtn.addEventListener("click", async () => {
-  try {
-    await signOut(auth);
-    welcomeLine.textContent = "You have logged out.";
-  } catch (error) {
-    welcomeLine.textContent = "Logout failed. Please try again.";
-  }
+logoutBtn.addEventListener("click",async()=>{
+  try{await signOut(auth);$("welcomeLine").textContent="You have logged out.";showGuest();$("profileStatus").textContent="";}
+  catch(e){$("welcomeLine").textContent="Logout failed. Please try again.";}
 });
-
-onAuthStateChanged(auth, user => {
-  if (user) {
-    const display = user.displayName || user.email;
-    welcomeLine.textContent = "Welcome, " + display + "!";
-    authOpenBtn.style.display = "none";
-    logoutBtn.style.display = "inline-block";
-  } else {
-    authOpenBtn.style.display = "inline-block";
-    logoutBtn.style.display = "none";
+onAuthStateChanged(auth,async user=>{
+  if(!user){
+    authOpenBtn.style.display="inline-block";logoutBtn.style.display="none";
+    $("welcomeLine").textContent="";showGuest();return;
+  }
+  authOpenBtn.style.display="none";logoutBtn.style.display="inline-block";
+  $("welcomeLine").textContent="Welcome, "+(user.displayName||user.email||"Warrior")+"!";
+  $("profileStatus").textContent="Loading your player profile...";
+  try{
+    const data=await loadOrCreateProfile(user);renderProfile(data,user);
+    $("profileStatus").textContent="Profile saved in your account.";
+  }catch(error){
+    $("profileStatus").textContent=error.code==="permission-denied"
+      ?"Firestore permission denied. Please check the published Rules."
+      :"Could not load profile. Check your internet and try again.";
   }
 });
 </script>
