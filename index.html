@@ -59,7 +59,7 @@ footer{border-top:1px solid var(--line);padding:22px 18px;text-align:center;colo
  <label for="password">Password</label><input id="password" type="password" autocomplete="current-password" placeholder="Enter password" required>
  <button class="full" type="submit" id="submitAuth">Login</button></form>
  <p class="status" id="authStatus" aria-live="polite"></p>
- <p class="notice">Demo screen only: do not enter a real password here. This preview does not create accounts or save passwords. Secure authentication and player profiles need a backend connection.</p>
+ <form id="authForm" onsubmit="handleAuthSubmit(event)">
  </div>
 </div>
 <script>
@@ -71,35 +71,84 @@ document.getElementById('authModal').addEventListener('click',e=>{if(e.target.id
 </script>
 
 <script type="module">
-  import { initializeApp } from "https://www.gstatic.com/firebasejs/12.7.0/firebase-app.js";
+import { initializeApp } from "https://www.gstatic.com/firebasejs/12.7.0/firebase-app.js";
 
-  import {
-    getAuth,
-    createUserWithEmailAndPassword,
-    signInWithEmailAndPassword,
-    signOut
-  } from "https://www.gstatic.com/firebasejs/12.7.0/firebase-auth.js";
+import {
+  getAuth,
+  createUserWithEmailAndPassword,
+  signInWithEmailAndPassword,
+  updateProfile
+} from "https://www.gstatic.com/firebasejs/12.7.0/firebase-auth.js";
 
-  const firebaseConfig = {
-    apiKey: "AIzaSyALMzhNkczwSWaye4gBJSyaBVrCTCeLt8k",
-    authDomain: "jee-warriors-23.firebaseapp.com",
-    projectId: "jee-warriors-23",
-    storageBucket: "jee-warriors-23.firebasestorage.app",
-    messagingSenderId: "380764389833",
-    appId: "1:380764389833:web:b21e627c96d54ae4582818",
-    measurementId: "G-P7FW0DCLN9"
-  };
+const firebaseConfig = {
+  apiKey: "AIzaSyALMzhNkczwSWaye4gBJSyaBVrCTCeLt8k",
+  authDomain: "jee-warriors-23.firebaseapp.com",
+  projectId: "jee-warriors-23",
+  storageBucket: "jee-warriors-23.firebasestorage.app",
+  messagingSenderId: "380764389833",
+  appId: "1:380764389833:web:b21e627c96d54ae4582818",
+  measurementId: "G-P7FW0DCLN9"
+};
 
-  const app = initializeApp(firebaseConfig);
-  const auth = getAuth(app);
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
 
-  window.JEE_AUTH = {
-    auth,
-    createUserWithEmailAndPassword,
-    signInWithEmailAndPassword,
-    signOut
-  };
+window.handleAuthSubmit = async function(event) {
+  event.preventDefault();
 
-  console.log("JEE WARRIORS Firebase Connected!");
+  const email = document.getElementById("email").value.trim();
+  const password = document.getElementById("password").value;
+  const username = document.getElementById("username").value.trim();
+  const isSignup = document.getElementById("username").required;
+  const status = document.getElementById("authStatus");
+  const button = document.getElementById("submitAuth");
+
+  status.textContent = "Please wait...";
+  button.disabled = true;
+
+  try {
+    if (isSignup) {
+      if (!username) throw new Error("Please enter a username.");
+      if (password.length < 6) {
+        throw new Error("Password must be at least 6 characters.");
+      }
+
+      const result = await createUserWithEmailAndPassword(
+        auth, email, password
+      );
+
+      await updateProfile(result.user, {
+        displayName: username
+      });
+
+      status.textContent = "Account created! Welcome, " + username + "!";
+    } else {
+      await signInWithEmailAndPassword(auth, email, password);
+      status.textContent = "Login successful! Welcome back, Warrior!";
+    }
+
+    setTimeout(() => closeAuth(), 1500);
+
+  } catch (error) {
+    const messages = {
+      "auth/email-already-in-use": "This email is already registered.",
+      "auth/invalid-email": "Please enter a valid email.",
+      "auth/invalid-credential": "Incorrect email or password.",
+      "auth/weak-password": "Please choose a stronger password.",
+      "auth/too-many-requests": "Too many attempts. Try again later.",
+      "auth/unauthorized-domain": "Website domain is not authorized in Firebase."
+    };
+
+    status.textContent =
+      messages[error.code] || error.message || "Something went wrong.";
+  } finally {
+    button.disabled = false;
+  }
+};
+
+console.log("JEE WARRIORS Authentication Ready!");
 </script>
+</body>
+</html>
+
 </body></html>
