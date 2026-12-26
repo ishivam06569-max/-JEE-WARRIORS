@@ -69,4 +69,37 @@ function closeAuth(){document.getElementById('authModal').classList.remove('open
 function setMode(mode){authMode=mode;const signup=mode==='signup';document.getElementById('authTitle').textContent=signup?'Create your player profile':'Welcome back, Warrior';document.getElementById('usernameWrap').style.display=signup?'block':'none';document.getElementById('username').required=signup;document.getElementById('submitAuth').textContent=signup?'Create account':'Login';document.getElementById('loginTab').classList.toggle('inactive',signup);document.getElementById('signupTab').classList.toggle('inactive',!signup);document.getElementById('authStatus').textContent=''}
 document.getElementById('authModal').addEventListener('click',e=>{if(e.target.id==='authModal')closeAuth()});
 </script>
+
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/12.7.0/firebase-app.js";
+
+  import {
+    getAuth,
+    createUserWithEmailAndPassword,
+    signInWithEmailAndPassword,
+    signOut
+  } from "https://www.gstatic.com/firebasejs/12.7.0/firebase-auth.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyALMzhNkczwSWaye4gBJSyaBVrCTCeLt8k",
+    authDomain: "jee-warriors-23.firebaseapp.com",
+    projectId: "jee-warriors-23",
+    storageBucket: "jee-warriors-23.firebasestorage.app",
+    messagingSenderId: "380764389833",
+    appId: "1:380764389833:web:b21e627c96d54ae4582818",
+    measurementId: "G-P7FW0DCLN9"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+
+  window.JEE_AUTH = {
+    auth,
+    createUserWithEmailAndPassword,
+    signInWithEmailAndPassword,
+    signOut
+  };
+
+  console.log("JEE WARRIORS Firebase Connected!");
+</script>
 </body></html>
